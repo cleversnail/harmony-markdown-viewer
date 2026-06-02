@@ -1,0 +1,69 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/pengshicong/.ohos/config/default_markdown_ONsaZNxFf9JbCPCxzcC4Ej8LAhzkW4Nf5GwxvXYW6cE=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BEB6E560D11D80836E198CB7C44CAE6EC1117B7B50F8BD777BF8CBA229BC10690A588631F6BAA4A",
+          "profile": "/Users/pengshicong/.ohos/config/default_markdown_ONsaZNxFf9JbCPCxzcC4Ej8LAhzkW4Nf5GwxvXYW6cE=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/pengshicong/.ohos/config/default_markdown_ONsaZNxFf9JbCPCxzcC4Ej8LAhzkW4Nf5GwxvXYW6cE=.p12",
+          "storePassword": "0000001B25E27A9A80E2486C6481C589741E30E82DAACBE1B71828E9D1A2E59A5438032B7C32C3A2469413"
+        }
+      },
+      {
+        "name": "default2",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "/Users/pengshicong/Documents/harmoy-os-lesson/markdown_release_v3.p12",
+          "storePassword": "0000003244B79D588AFB37F6107CBC3905ABF5A6D21B3356405E513E974ABB7DC985C622BB23F52F62B077FF347B6EF2C59022586266F8DCB5DA908F02D94FFE6A63",
+          "keyAlias": "markdown_release_v3",
+          "keyPassword": "00000032E22EE6177A97AE915A72E4A6B1A7EE52691A0FC339FC17AFD2BEDAC6B44402975F4B1AC45A66FF73AB14438CA136305DCFCDAF423D2FE03D7A2E3FC35408",
+          "signAlg": "SHA256withECDSA",
+          "profile": "/Users/pengshicong/Documents/harmoy-os-lesson/markdown_release_v3Release.p7b",
+          "certpath": "/Users/pengshicong/Documents/harmoy-os-lesson/markdown_release_v3.cer"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default2",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "targetSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

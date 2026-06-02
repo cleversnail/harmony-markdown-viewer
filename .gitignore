@@ -1,0 +1,27 @@
+# Dependency
+oh_modules/
+.ohpm/
+
+# Build
+build/
+.hvigor/
+
+# IDE
+.idea/
+.DS_Store
+
+# Local
+local.properties
+
+# Certificates & Signing
+*.p12
+*.cer
+*.p7b
+*.csr
+*.jks
+*.keystore
+material/
+
+# OS
+.DS_Store
+Thumbs.db

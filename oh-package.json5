@@ -1,0 +1,9 @@
+{
+  "modelVersion": "5.0.0",
+  "description": "Markdown Viewer - A minimal markdown viewer and editor for HarmonyOS",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hvigor-ohos-plugin": "6.24.2",
+    "@ohos/hypium": "1.0.19"
+  }
+}

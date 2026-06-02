@@ -1,0 +1,3 @@
+registry=https://ohpm.openharmony.cn/ohpm/
+@ohos/hvigor-ohos-plugin:registry=https://repo.harmonyos.com/npm/
+strict-ssl=true

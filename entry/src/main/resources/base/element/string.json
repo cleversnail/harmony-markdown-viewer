@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Markdown - preview and edit markdown files"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Markdown"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Markdown"
+    }
+  ]
+}

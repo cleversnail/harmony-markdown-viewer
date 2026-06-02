@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  /* === Reset & Base === */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, 'HarmonyOS Sans', 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    padding: 16px 20px 40px;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s, color 0.3s;
+    word-wrap: break-word;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* === Light Theme (default) === */
+  :root, body[data-theme="light"] {
+    --bg-color: #fefefe;
+    --text-color: #24292e;
+    --heading-color: #1a1a1a;
+    --link-color: #0366d6;
+    --blockquote-color: #6a737d;
+    --blockquote-border: #0969da;
+    --blockquote-bg: #f6f8fa;
+    --code-bg: #eff1f3;
+    --code-text: #d63384;
+    --pre-bg: #f6f8fa;
+    --pre-border: #d0d7de;
+    --table-border: #d0d7de;
+    --table-stripe: #f6f8fa;
+    --hr-color: #d0d7de;
+    --image-shadow: rgba(0,0,0,0.1);
+    --selection-bg: #c8e1ff;
+  }
+
+  /* === Dark Theme === */
+  body[data-theme="dark"] {
+    --bg-color: #1e1e1e;
+    --text-color: #d4d4d4;
+    --heading-color: #e8e8e8;
+    --link-color: #6db3f8;
+    --blockquote-color: #9ca3af;
+    --blockquote-border: #6db3f8;
+    --blockquote-bg: #252526;
+    --code-bg: #2d2d2d;
+    --code-text: #f48771;
+    --pre-bg: #252526;
+    --pre-border: #3e3e42;
+    --table-border: #4b5563;
+    --table-stripe: #252526;
+    --hr-color: #4b5563;
+    --image-shadow: rgba(0,0,0,0.4);
+    --selection-bg: #264f78;
+  }
+
+  /* === Typography === */
+  h1 { font-size: 2em; font-weight: 700; margin: 24px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--hr-color); color: var(--heading-color); }
+  h2 { font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--hr-color); color: var(--heading-color); }
+  h3 { font-size: 1.25em; font-weight: 600; margin: 24px 0 16px; color: var(--heading-color); }
+  h4, h5, h6 { font-size: 1em; font-weight: 600; margin: 24px 0 16px; color: var(--heading-color); }
+  p { margin: 0 0 16px; }
+  a { color: var(--link-color); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* === Lists === */
+  ul, ol { padding-left: 2em; margin-bottom: 16px; }
+  li { margin-bottom: 4px; }
+  li > p { margin-bottom: 0; }
+  ul.contains-task-list { list-style: none; padding-left: 0.5em; }
+  .task-list-item { list-style: none; }
+  .task-list-item input[type="checkbox"] { margin-right: 8px; }
+
+  /* === Blockquote === */
+  blockquote {
+    margin: 0 0 16px; padding: 8px 16px;
+    color: var(--blockquote-color);
+    border-left: 4px solid var(--blockquote-border);
+    background: var(--blockquote-bg);
+    border-radius: 0 6px 6px 0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+
+  /* === Code === */
+  code {
+    font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Source Code Pro', monospace;
+    font-size: 0.875em;
+    padding: 2px 6px;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 4px;
+  }
+  pre {
+    margin: 0 0 16px; padding: 16px;
+    background: var(--pre-bg);
+    border: 1px solid var(--pre-border);
+    border-radius: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  pre code {
+    padding: 0; background: transparent; color: var(--text-color);
+    font-size: 0.8125em; line-height: 1.6;
+  }
+
+  /* === Table === */
+  table { width: 100%; margin-bottom: 16px; border-collapse: collapse; overflow-x: auto; display: block; }
+  th, td { padding: 8px 12px; border: 1px solid var(--table-border); text-align: left; }
+  th { font-weight: 600; background: var(--table-stripe); }
+  tr:nth-child(even) td { background: var(--table-stripe); }
+
+  /* === Horizontal Rule === */
+  hr { height: 1px; padding: 0; margin: 24px 0; background: var(--hr-color); border: none; }
+
+  /* === Images === */
+  img { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 8px var(--image-shadow); margin: 8px 0; }
+
+  /* === Selection === */
+  ::selection { background: var(--selection-bg); }
+
+  /* === Empty state === */
+  #content:empty::after {
+    content: 'No content';
+    color: var(--blockquote-color);
+    font-style: italic;
+  }
+
+  /* === Strikethrough === */
+  del, s { text-decoration: line-through; opacity: 0.7; }
+
+  /* === Strong & Emphasis === */
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+</style>
+</head>
+<body data-theme="light">
+<div id="content"></div>
+
+<script src="marked.min.js"></script>
+<script>
+  // Application logic — ArkTS calls these functions via runJavaScript()
+
+  function renderContent(rawMarkdown) {
+    var contentEl = document.getElementById('content');
+    if (!contentEl) return;
+
+    if (!rawMarkdown || rawMarkdown.trim() === '') {
+      contentEl.innerHTML = '';
+      return;
+    }
+
+    try {
+      var html = marked.parse(rawMarkdown);
+      contentEl.innerHTML = html;
+    } catch (e) {
+      contentEl.innerHTML = '<p style="color:#e74c3c">Render error: ' + e.message + '</p>';
+    }
+  }
+
+  function setTheme(theme) {
+    document.body.setAttribute('data-theme', theme);
+  }
+</script>
+</body>
+</html>
